@@ -23,8 +23,11 @@ class MultiHeadAttention(nn.Module):
         # [7, 100, 512] => [7, 8, 100, 64] : each head concludes based on 64 features
         # Dimension now is [B, heads, seq_len, head_dim]
         query = self.queries(query).view(B,seq_len,self.heads,self.head_dim).transpose(1, 2)
+        print(query.shape)
         keys = self.keys(keys).view(B,seq_len,self.heads,self.head_dim).transpose(1, 2)
+        print(keys.shape)
         values = self.values(values).view(B,seq_len,self.heads,self.head_dim).transpose(1, 2)
+        print(values.shape)
 
         # [B, heads, seq_len, head_dim] x [B, heads, head_dim, seq_len] -> [B, heads, seq_len, seq_len]
         # [7, 8, 100, 64] x [7, 8, 64, 100] => [7, 8, 100, 100]
@@ -42,11 +45,11 @@ class MultiHeadAttention(nn.Module):
 # Dummy input for demonstration
 B, seq_len, embed_size, heads = 7, 100, 512, 8
 dummy_values = torch.randn(B, seq_len, embed_size)
-print(dummy_values.shape)
+
 dummy_keys = torch.randn(B, seq_len, embed_size)
-print(dummy_keys.shape)
+
 dummy_queries = torch.randn(B, seq_len, embed_size)
-print(dummy_queries.shape)
+
 
 # Initialize the MultiHeadAttention module
 multi_head_attn = MultiHeadAttention(embed_size=embed_size, heads=heads)
